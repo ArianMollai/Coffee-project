@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Ingridient;
 use App\Models\Extra;
 use App\Trait\HasImages;
+use App\Models\Cart_item;
 
 class Product extends Model
 {
@@ -16,10 +17,6 @@ class Product extends Model
 
     protected $guarded=['id'];
     protected $table='products';
-
-/*     public function Table(){
-        return $this->hasOne(Table::class, 'product_id');
-    } */
 
     public function Prices(){
         return $this->hasMany(Price::class);
@@ -35,5 +32,9 @@ class Product extends Model
 
     public function Extras(){
         return $this->belongsToMany(Extra::class, 'products_extras');
+    }
+
+    public function cartItems(){
+        return $this->hasMany(Cart_item::class, 'product_id');
     }
 }

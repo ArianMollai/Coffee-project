@@ -11,4 +11,5 @@ interface CartRepositoryInterface
     public function ViewCarts(): Collection;
     public function ViewCart(int $id): ?Cart;
     public function CreateCart(User $user): Cart;
+    public function viewCartByUser(User $user): ?Cart;
 }

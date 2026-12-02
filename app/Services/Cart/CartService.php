@@ -31,8 +31,13 @@ class CartService implements CartServiceInterface
         return $this->cartRepository->ViewCart($id) ?? throw new ModelNotFoundException("Cart not found");
     }
 
+    public function viewCartByUser(User $user): ?Cart
+    {
+        return $this->cartRepository->viewCartByUser($user);
+    }
+
     public function CreateCart(User $user): Cart
     {
         return $this->cartRepository->CreateCart($user);
-    }
+    } 
 }
