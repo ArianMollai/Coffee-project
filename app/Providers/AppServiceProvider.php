@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
+use App\Models\Cart_item;
+use App\Policies\CartItemPolicy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -80,6 +82,10 @@ use App\Repositories\Reservation\contract\ReservationRepositoryInterface;
 use App\Repositories\Reservation\ReservationRepository;
 use App\Services\Reservation\contract\ReservationServiceInterface;
 use App\Services\Reservation\ReservationService;
+use App\Repositories\CartItems\Contract\CartItemsRepositoryInterface;
+use App\Repositories\CartItems\CartItemsRepository;
+use App\Services\CartItem\Contract\CartItemServiceInterface;
+use App\Services\CartItem\CartItemService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -123,6 +129,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ImageRepositoryInterface::class, ImageRepository::class);
         $this->app->bind(ReservationRepositoryInterface::class, ReservationRepository::class);
         $this->app->bind(ReservationServiceInterface::class, ReservationService::class);
+        $this->app->bind(CartItemsRepositoryInterface::class, CartItemsRepository::class);
+        $this->app->bind(CartItemServiceInterface::class, CartItemService::class);
+
     }
 
     /**
@@ -131,6 +140,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Cart_item::class, CartItemPolicy::class);
 
         Relation::enforceMorphMap([
             'product' => \App\Models\Product::class

@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\Reservation\front\ReservationController;
 use App\Models\Reservation;
+use App\Http\Controllers\Api\CartItem\front\CartItemController;
+use App\Models\Cart_item;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::get('/V1/front/reservations/{reservation}', [ReservationController::class, 'ViewReservation'])->middleware('can:viewReservations,reservation,' .Reservation::class);
@@ -12,4 +14,9 @@ Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::put('/V1/front/reservations/update/{reservation}', [ReservationController::class, 'UpdateReservation'])->middleware('can:updateReservation,reservation,' .Reservation::class);
     Route::delete('/V1/front/reservations/delete/{reservation}', [ReservationController::class, 'DeleteReservation'])->middleware('can:deleteReservation,reservation,' .Reservation::class);
     Route::patch('/V1/front/reservations/complete/{reservation}', [ReservationController::class, 'completeReservation'])->middleware('can:completeReservation,reservation,' .Reservation::class);
+
+    Route::get('/V1/front/cart_items', [CartItemController::class, 'viewCartItemsByUser'])->middleware('can:viewAny,' .Cart_item::class);
+    Route::post('/V1/front/cart_items/create', [CartItemController::class, 'createCartItems'])->middleware('can:create,' .Cart_item::class);
+    Route::patch('/V1/front/cart_items/update/{cartItem}', [CartItemController::class, 'updateCartItems'])->middleware('can:update,cartItem,' .Cart_item::class);
+    Route::delete('/V1/front/cart_items/delete/{cartItem}', [CartItemController::class, 'deleteCartItem'])->middleware('can:delete,cartItem,' .Cart_item::class);
 });

@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Image;
+use App\Models\Price;
 use InvalidArgumentException;
 
 
@@ -221,5 +222,10 @@ class ProductService implements ProductServiceInterface
         $product=$this->productRepository->ViewProduct($id) ?? throw new ModelNotFoundException("Product not found");
 
         return $this->productRepository->DeleteProduct($product);
+    }
+
+    public function getProductByPrice(Price $price): Product
+    {
+        return $this->productRepository->getProductByPrice($price);
     }
 }

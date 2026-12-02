@@ -9,6 +9,7 @@ use App\Models\Price;
 use App\Models\Ingridient;
 use App\Models\PriceIngridient;
 use App\Models\Table;
+use App\Models\Cart_item;
 
 class Price extends Model
 {
@@ -29,5 +30,9 @@ class Price extends Model
 
     public function Ingridinets(){
         return $this->belongsToMany(Ingridient::class, 'price_ingridient')->using(PriceIngridient::class)->withPivot(['unit_id', 'volume']);
+    }
+
+    public function cartItems(){
+        return $this->hasMamy(Cart_item::class, 'price_id');
     }
 }

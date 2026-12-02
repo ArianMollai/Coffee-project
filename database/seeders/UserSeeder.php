@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::updateOrCreate(
+        $creator =User::updateOrCreate(
             ['email' => env('CREATOR_EMAIL')],
             [
                 'first_name' => env('CREATOR_FIRST_NAME'),
@@ -23,5 +23,7 @@ class UserSeeder extends Seeder
                 'phone_number' => env('CREATOR_PHONE_NUMBER')
             ]
         );
+
+        $creator->Cart()->firstOrCreate([]);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Repositories\Product;
 use Illuminate\Support\Collection;
 use App\Models\Product;
 use App\Repositories\Product\Contract\ProductRepositoryInterface;
+use App\Models\Price;
 
 class ProductRepository implements ProductRepositoryInterface
 {
@@ -44,5 +45,10 @@ class ProductRepository implements ProductRepositoryInterface
 
     public function DeleteProduct(Product $product){
         return $product->delete();
+    }
+
+    public function getProductByPrice(Price $price): Product 
+    {
+        return $price->Product;
     }
 }

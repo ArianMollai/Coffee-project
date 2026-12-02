@@ -25,6 +25,11 @@ class CartRepository implements CartRepositoryInterface
         return Cart::findOrFail($id);
     }
 
+    public function viewCartByUser(User $user): ?Cart
+    {
+        return $user->Cart;
+    }
+
     public function CreateCart(User $user): Cart
     {
         return $user->Cart()->create();
