@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\Reservation\admin\ReservationController;
 use App\Models\Reservation;
 use App\Http\Controllers\Api\CartItem\admin\CartItemController;
 use App\Models\Cart_item;
+use App\Http\Controllers\Api\Order\admin\OrderController;
+use App\Models\Order;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::get('/V1/admin/reservations', [ReservationController::class, 'adminViewReservations'])->middleware('can:adminviewAnyReservation,' .Reservation::class);
@@ -23,4 +25,12 @@ Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::post('/V1/admin/cart_items/create', [CartItemController::class, 'createCartItem'])->middleware('can:adminCreateCartItems,' .Cart_item::class);
     Route::patch('/V1/admin/cart_items/update/{cartItem}', [CartItemController::class, 'updateCartItem'])->middleware('can:adminUpdateCartItems,' .Cart_item::class);
     Route::delete('/V1/admin/cart_items/delete/{cartItem}', [CartItemController::class, 'deleteCartItem'])->middleware('can:adminDeleteCartItems,' .Cart_item::class);
+
+    Route::get('/V1/admin/orders', [OrderController::class, 'viewOrders'])->middleware('can:adminviewAny,' .Order::class);
+    Route::get('/V1/admin/orders/{order}', [OrderController::class, 'viewOrder'])->middleware('can:adminview,' .Order::class);
+    Route::get('/V1/admin/orders/{user}', [OrderController::class, 'viewOrdersByUser'])->middleware('can:adminViewByUser,user,' .Order::class);
+    Route::patch('/V1/admin/orders/update/{order}', [OrderController::class, 'OrderController'])->middleware('can:adminupdate,' .Order::class);
+    Route::patch('/V1/admin/orders/update_status/{order}', [OrderController::class, 'updateOrderStatus'])->middleware('can:adminUpdateStatus,' .Order::class);
+    Route::patch('/V1/admin/orders/cancel/{order}', [OrderController::class, 'cancelOrder'])->middleware('can:adminCancel,' .Order::class);
+    Route::get('/V1/admin/orders/{order_item}', [OrderController::class, 'viewOrderItem'])->middleware('can:viewOrderItem,order_item,' .Order::class);
 });

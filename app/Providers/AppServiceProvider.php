@@ -86,6 +86,12 @@ use App\Repositories\CartItems\Contract\CartItemsRepositoryInterface;
 use App\Repositories\CartItems\CartItemsRepository;
 use App\Services\CartItem\Contract\CartItemServiceInterface;
 use App\Services\CartItem\CartItemService;
+use App\Models\Order;
+use App\Policies\OrderPolicy;
+use App\Repositories\Order\Constract\OrderRepositoryInterface;
+use App\Repositories\Order\OrderRepository;
+use App\Services\Order\Constract\OrderServiceInterface;
+use App\Services\Order\OrderService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -131,7 +137,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ReservationServiceInterface::class, ReservationService::class);
         $this->app->bind(CartItemsRepositoryInterface::class, CartItemsRepository::class);
         $this->app->bind(CartItemServiceInterface::class, CartItemService::class);
-
+        $this->app->bind(OrderRepositoryInterface::class, OrderRepository::class);
+        $this->app->bind(OrderServiceInterface::class, OrderService::class);
     }
 
     /**
@@ -141,6 +148,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Cart_item::class, CartItemPolicy::class);
+        Gate::policy(Order::class, OrderPolicy::class);
 
         Relation::enforceMorphMap([
             'product' => \App\Models\Product::class
