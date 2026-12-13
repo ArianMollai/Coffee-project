@@ -83,7 +83,16 @@ class PermissionSeeder extends Seeder
             ['name' => 'view-cart_items', 'type' => 'cart_item'],
             ['name' => 'create-cart_items', 'type' => 'cart_item'],
             ['name' => 'update-cart_items', 'type' => 'cart_item'],
-            ['name' => 'delete-cart_items', 'type' => 'cart_item']
+            ['name' => 'delete-cart_items', 'type' => 'cart_item'],
+
+            //--------------------------------------------------------
+
+            ['name' => 'view-orders', 'type' => 'order'],
+            ['name' => 'create-orders', 'type' => 'order'],
+            ['name' => 'update-orders', 'type' => 'order'],
+            ['name' => 'update_status-orders', 'type' => 'order'],
+            ['name' => 'cancel-orders', 'type' => 'order'],
+
         ];
 
         foreach($permissions as $permission){

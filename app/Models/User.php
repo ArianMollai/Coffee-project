@@ -13,6 +13,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use App\Models\Role;
 use App\Models\Cart;
 use App\Models\Reservation;
+use App\Models\Order;
 
 
 #[Guarded(['id'])]
@@ -59,5 +60,9 @@ class User extends Authenticatable implements JWTSubject
 
     public function Reservations(){
         return $this->hasMany(Reservation::class, 'user_id');
+    }
+
+    public function Orders(){
+        return $this->hasMany(Order::class, 'user_id');
     }
 }

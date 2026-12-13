@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\Reservation\front\ReservationController;
 use App\Models\Reservation;
 use App\Http\Controllers\Api\CartItem\front\CartItemController;
 use App\Models\Cart_item;
+use App\Http\Controllers\Api\Order\Front\OrderController;
+use App\Models\Order;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::get('/V1/front/reservations/{reservation}', [ReservationController::class, 'ViewReservation'])->middleware('can:viewReservations,reservation,' .Reservation::class);
@@ -19,4 +21,10 @@ Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::post('/V1/front/cart_items/create', [CartItemController::class, 'createCartItems'])->middleware('can:create,' .Cart_item::class);
     Route::patch('/V1/front/cart_items/update/{cartItem}', [CartItemController::class, 'updateCartItems'])->middleware('can:update,cartItem,' .Cart_item::class);
     Route::delete('/V1/front/cart_items/delete/{cartItem}', [CartItemController::class, 'deleteCartItem'])->middleware('can:delete,cartItem,' .Cart_item::class);
+
+    Route::get('/V1/front/orders', [OrderController::class, 'viewOrdersByUser'])->middleware('can:viewOrdersByUser,' .Order::class);
+    Route::get('/V1/front/orders/{order}', [OrderController::class, 'viewOrder'])->middleware('can:viewOrder,order,' .Order::class);
+    Route::patch('/V1/front/orders/update/{order}', [OrderController::class, 'updateOrder'])->middleware('can:updateOrder,order,' .Order::class);
+    Route::patch('/V1/front/orders/cancel/{order}', [OrderController::class, 'cancelOrder'])->middleware('can:cancelOrder,order,' .Order::class);
+    Route::patch('/V1/front/orders/{order_item}', [OrderController::class, 'viewOrderItem'])->middleware('can:viewOrderItem,order_item,' .Order::class);
 });
