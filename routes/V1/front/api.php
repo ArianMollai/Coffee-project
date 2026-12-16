@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\CartItem\front\CartItemController;
 use App\Models\Cart_item;
 use App\Http\Controllers\Api\Order\Front\OrderController;
 use App\Models\Order;
+use App\Http\Controllers\Api\Checkout\front\CheckoutController;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::get('/V1/front/reservations/{reservation}', [ReservationController::class, 'ViewReservation'])->middleware('can:viewReservations,reservation,' .Reservation::class);
@@ -27,4 +28,6 @@ Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::patch('/V1/front/orders/update/{order}', [OrderController::class, 'updateOrder'])->middleware('can:updateOrder,order,' .Order::class);
     Route::patch('/V1/front/orders/cancel/{order}', [OrderController::class, 'cancelOrder'])->middleware('can:cancelOrder,order,' .Order::class);
     Route::patch('/V1/front/orders/{order_item}', [OrderController::class, 'viewOrderItem'])->middleware('can:viewOrderItem,order_item,' .Order::class);
+
+    Route::post('/V1/front/checkout', [CheckoutController::class, 'checkout']);
 });

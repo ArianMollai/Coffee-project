@@ -28,7 +28,7 @@ class OrderRepository implements OrderRepositoryInterface
             throw new Exception("couldnt create order");
         }
 
-        return $order;
+        return $order->load('orderItems');
     }
 
     public function updateOrder(Order $order, array $data): ?Order
@@ -37,7 +37,7 @@ class OrderRepository implements OrderRepositoryInterface
             throw new Exception("couldnt update order");
         }
 
-        return $order;
+        return $order->load(['orderItems', 'user']);
     }
 
     public function createOrderItems(Order $order, array $data): void
@@ -60,6 +60,6 @@ class OrderRepository implements OrderRepositoryInterface
     {
         $order->update(['status' => $status]);
 
-        return $order;
+        return $order->load(['orderItems', 'user']);
     }
 }

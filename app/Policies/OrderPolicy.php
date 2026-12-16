@@ -35,12 +35,16 @@ class OrderPolicy
 
     public function adminViewByUser(User $user, User $model): bool
     {
-        if($user->level === 'creator'){
+        if($user->id === $model->id){
             return true;
         }
 
         if($model->level === "creator"){
             return false;
+        }
+
+        if($user->level === 'creator'){
+            return true;
         }
 
         return $user->HasPermission('view-orders');
@@ -49,7 +53,7 @@ class OrderPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function admincreate(User $user): bool
+    public function adminCheckout(User $user): bool
     {
         if($user->level === "creator"){
             return true;
@@ -132,7 +136,7 @@ class OrderPolicy
         return $user->id === $order->user_id;
     }
 
-    public function viewOrderItem(User $user, Order_item $orderItem): bool
+    public function viewOrderItem(User $user, $orderItem): bool
     {
         if($user->level === "creator"){
             return true;

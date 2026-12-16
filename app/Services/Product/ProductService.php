@@ -18,6 +18,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Image;
 use App\Models\Price;
+use App\Models\Cart_item;
 use InvalidArgumentException;
 
 
@@ -227,5 +228,10 @@ class ProductService implements ProductServiceInterface
     public function getProductByPrice(Price $price): Product
     {
         return $this->productRepository->getProductByPrice($price);
+    }
+
+    public function getProductByCartItem(Cart_item $cartItem): Product
+    {
+        return $this->productRepository->getProductByCartItem($cartItem);
     }
 }

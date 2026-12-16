@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\CartItem\admin\CartItemController;
 use App\Models\Cart_item;
 use App\Http\Controllers\Api\Order\admin\OrderController;
 use App\Models\Order;
+use App\Http\Controllers\Api\Checkout\admin\CheckoutController;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::get('/V1/admin/reservations', [ReservationController::class, 'adminViewReservations'])->middleware('can:adminviewAnyReservation,' .Reservation::class);
@@ -27,10 +28,12 @@ Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::delete('/V1/admin/cart_items/delete/{cartItem}', [CartItemController::class, 'deleteCartItem'])->middleware('can:adminDeleteCartItems,' .Cart_item::class);
 
     Route::get('/V1/admin/orders', [OrderController::class, 'viewOrders'])->middleware('can:adminviewAny,' .Order::class);
-    Route::get('/V1/admin/orders/{order}', [OrderController::class, 'viewOrder'])->middleware('can:adminview,' .Order::class);
-    Route::get('/V1/admin/orders/{user}', [OrderController::class, 'viewOrdersByUser'])->middleware('can:adminViewByUser,user,' .Order::class);
-    Route::patch('/V1/admin/orders/update/{order}', [OrderController::class, 'OrderController'])->middleware('can:adminupdate,' .Order::class);
+    Route::get('/V1/admin/orders/order/{order}', [OrderController::class, 'viewOrder'])->middleware('can:adminview,' .Order::class);
+    Route::get('/V1/admin/orders/user/{user}', [OrderController::class, 'viewOrdersByUser'])->middleware('can:adminViewByUser,' . Order::class . ',user');
+    Route::patch('/V1/admin/orders/update/{order}', [OrderController::class, 'updateOrder'])->middleware('can:adminupdate,' .Order::class);
     Route::patch('/V1/admin/orders/update_status/{order}', [OrderController::class, 'updateOrderStatus'])->middleware('can:adminUpdateStatus,' .Order::class);
     Route::patch('/V1/admin/orders/cancel/{order}', [OrderController::class, 'cancelOrder'])->middleware('can:adminCancel,' .Order::class);
-    Route::get('/V1/admin/orders/{order_item}', [OrderController::class, 'viewOrderItem'])->middleware('can:viewOrderItem,order_item,' .Order::class);
+    Route::get('/V1/admin/orders/order_item/{orderItem}', [OrderController::class, 'viewOrderItem'])->middleware('can:viewOrderItem,' . Order::class . ',orderItem');
+
+    Route::post('/V1/admin/checkout/{user}', [CheckoutController::class, 'checkout'])->middleware('can:adminCheckout,' .Order::class);
 });

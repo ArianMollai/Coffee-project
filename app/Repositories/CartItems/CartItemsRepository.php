@@ -34,9 +34,7 @@ class CartItemsRepository implements CartItemsRepositoryInterface
             return new collection();
         }
 
-        $cartItems = $cart->cart_items;
-
-        return $cartItems->load(['Product', 'price']);
+        return $cart->cart_items()->with(['Product', 'price.Product', 'price.AttributeValues.Attribute'])->get();
     }
 
     public function createCartItem(Cart $cart, array $data): Cart_item

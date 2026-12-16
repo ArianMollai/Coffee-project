@@ -4,6 +4,7 @@ namespace App\Repositories\Price;
 
 use Illuminate\Support\Collection;
 use App\Models\Price;
+use App\Models\Cart_item;
 use App\Repositories\Price\Contract\PriceRepositoryInterface;
 
 
@@ -18,6 +19,11 @@ class PriceRepository implements PriceRepositoryInterface
     public function ViewPrice(int $id): ?Price
     {
         return Price::findOrFail($id);
+    }
+
+    public function viewPriceByCartItem(Cart_item $cartItem): ?Price
+    {
+        return $cartItem->price;
     }
 
     public function CreatePrice(array $data): ?Price

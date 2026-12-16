@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users');
             $table->foreignId('created_by')->constrained('users');
             $table->enum('order_type', ['dine in', 'take away', 'delivery']);
-            $table->foreignId('reservation_id')->constrained('reservation')->nullable();
+            $table->foreignId('reservation_id')->nullable()->constrained('reservation');
             $table->string('delivery_address')->nullable();
             $table->string('postal_code')->unique()->nullable();
             $table->string('phone_number')->unique();
