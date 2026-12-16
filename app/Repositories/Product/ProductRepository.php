@@ -6,6 +6,7 @@ use Illuminate\Support\Collection;
 use App\Models\Product;
 use App\Repositories\Product\Contract\ProductRepositoryInterface;
 use App\Models\Price;
+use App\Models\Cart_item;
 
 class ProductRepository implements ProductRepositoryInterface
 {
@@ -50,5 +51,15 @@ class ProductRepository implements ProductRepositoryInterface
     public function getProductByPrice(Price $price): Product 
     {
         return $price->Product;
+    }
+
+    public function getProductByCartItem(Cart_item $cartItem): Product
+    {
+        $product = $cartItem->Product;
+        if(!$product){
+            throw new Exception("No product found");
+        }
+
+        return $product;
     }
 }

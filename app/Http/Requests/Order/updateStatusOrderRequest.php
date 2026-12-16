@@ -23,7 +23,7 @@ class updateStatusOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'statsus' => ['required', 'string', 'in:pending,confirmed,preparing,ready,cancelled']
+            'status' => ['required', 'string', 'in:pending,confirmed,preparing,ready,cancelled']
         ];
     }
 }
