@@ -16,4 +16,5 @@ interface UserServiceInterface
     public function Create(array $data): User;
     public function UpdateUserLevel(int $userId);
     public function updatePassword(int $id, array $data): ?User;
+    public function getAdminSession(User $user): User;
 }

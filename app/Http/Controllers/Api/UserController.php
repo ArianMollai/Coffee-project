@@ -104,4 +104,8 @@ class UserController extends Controller
             'message' => 'Password updated successfully'
         ]);
     }
+
+    public function adminSession(Request $request){
+        return new UserResource($this->service->getAdminSession($request->user()));
+    }
 }

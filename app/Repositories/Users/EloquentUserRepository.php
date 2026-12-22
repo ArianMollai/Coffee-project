@@ -42,4 +42,9 @@ class EloquentUserRepository implements UserRepository
     public function GetRoles(User $user){
         return $user->Roles()->pluck('role_id')->toArray();
     }
+
+    public function getUserAccessDetail(User $user): User
+    {
+        return $user->load(['Roles.Permissions']);
+    }
 }   
