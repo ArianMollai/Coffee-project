@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('order_items', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained('orders')->cscadeOnDelete();
+            $table->foreignId('product_id')->constrained('products')->restrictOnDelete();
+            $table->foreignId('price_id')->constrained('prices')->restrictOnDelete();
             $table->string('product_title');
             $table->string('attribute_snapshot');
             $table->unsignedInteger('quantity');

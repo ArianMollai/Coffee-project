@@ -10,6 +10,7 @@ use App\Models\Ingridient;
 use App\Models\Extra;
 use App\Trait\HasImages;
 use App\Models\Cart_item;
+use App\Models\Order_item;
 
 class Product extends Model
 {
@@ -36,5 +37,9 @@ class Product extends Model
 
     public function cartItems(){
         return $this->hasMany(Cart_item::class, 'product_id');
+    }
+
+    public function orderItems(){
+        return $this->hasMany(Order_item::class, 'product_id');
     }
 }

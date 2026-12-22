@@ -44,7 +44,7 @@ class ProductController extends Controller
 
         $this->productService->DeleteProduct($product_id);
 
-        return respponse()->json([
+        return response()->json([
             'message' => 'Product deleted successfully'
         ]);
     }

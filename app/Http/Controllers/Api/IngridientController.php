@@ -25,7 +25,7 @@ class IngridientController extends Controller
     public function ViewIngridient(int $ingridientId){
         $this->authorize('view', Ingridient::class);
 
-        return new IngridientsResource($this->ingridientService->ViewIngridient());
+        return new IngridientsResource($this->ingridientService->ViewIngridient($ingridientId));
     }
 
     public function CreateIngridient(CreateIngridientRequest $request){

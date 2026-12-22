@@ -9,6 +9,8 @@ use Exception;
 use Illuminate\Support\Facades\DB;
 use App\Services\Product\Contract\ProductServiceInterface;
 use App\Services\Checkout\Contract\CheckoutServiceInterface;
+use App\Services\Inventory\Contract\InventoryServiceInterface;
+use App\Models\Order;
 
 class CheckoutService implements CheckoutServiceInterface
 {
@@ -18,23 +20,21 @@ class CheckoutService implements CheckoutServiceInterface
     public function __construct(
         private CartItemServiceInterface $cartItemService,
         private OrderServiceInterface $orderService,
-        private ProductServiceInterface $productService
+        private InventoryServiceInterface $inventoryService
     ){}
 
     public function checkOut(User $user, User $createdBy, array $data)
     {
-        $cartItems = $this->cartItemService->viewCartItemByUser($user);
-        if($cartItems->isEmpty()){
-            throw new Exception("You have no product in your cart item");
-        }
+        return DB::transaction(function() use($user, $createdBy, $data){
+            $cartItems = $this->cartItemService->viewCartItemByUser($user);
+            if($cartItems->isEmpty()){
+                throw new Exception("You have no product in your cart item");
+            }
 
-/*         dd([
-            'user_id' => $user->id,
-            'cart' => $user->Cart,
-            'cart_items' => $cartItems
-        ]); */
+            if(!$this->inventoryService->checkAvailability($cartItems)){
+                throw new Exception("Insufficient ingredient stock");
+            }
 
-        return DB::transaction(function() use($user, $cartItems, $createdBy, $data){
             $orderItems = [];
             
             $totalAmount = 0;
@@ -53,6 +53,8 @@ class CheckoutService implements CheckoutServiceInterface
 
                 $orderItems[] = [
 
+                    'product_id' => $product->id,
+                    'price_id' => $price->id,
                     'product_title' => $product->name,
                     'attribute_snapshot' => $attributeSnapShot,
                     'quantity' => $cartItem->quantity,

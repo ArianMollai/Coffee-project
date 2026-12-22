@@ -94,6 +94,8 @@ use App\Services\Order\Constract\OrderServiceInterface;
 use App\Services\Order\OrderService;
 use App\Services\Checkout\Contract\CheckoutServiceInterface;
 use App\Services\Checkout\CheckoutService;
+use App\Services\Inventory\Contract\InventoryServiceInterface;
+use App\Services\Inventory\InventoryService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -142,6 +144,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(OrderRepositoryInterface::class, OrderRepository::class);
         $this->app->bind(OrderServiceInterface::class, OrderService::class);
         $this->app->bind(CheckoutServiceInterface::class, CheckoutService::class);
+        $this->app->bind(InventoryServiceInterface::class, InventoryService::class);
     }
 
     /**

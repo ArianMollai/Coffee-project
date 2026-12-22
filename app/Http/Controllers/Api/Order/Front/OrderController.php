@@ -9,7 +9,7 @@ use App\Http\Resources\OrderResource;
 use App\Http\Requests\Order\UpdateOrderRequest;
 use App\Models\Order;
 use App\Http\Requests\Order\updateStatusOrderRequest;
-use App\Models\Order\Order_item;
+use App\Models\Order_item;
 use App\Http\Resources\OrderItemsResource;
 use App\Models\User;
 use App\Http\Requests\Order\CancelOrderRequest;

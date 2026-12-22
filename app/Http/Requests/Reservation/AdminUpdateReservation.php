@@ -25,8 +25,8 @@ class AdminUpdateReservation extends FormRequest
         return [
             'user_id' => ['required', 'integer', 'exists:users,id', 'min:0'],
             'table_id' => ['required', 'integer', 'exists:tables,id', 'min:0'],
-            'starts_at' => ['required', 'date-format:Y-m-d H:i:s', 'after:now'],
-            'status' => ['nullable', 'string', 'in:pending,confimed,expired']
+            'starts_at' => ['required', 'date_format:Y-m-d H:i:s', 'after:now'],
+            'status' => ['nullable', 'string', 'in:pending,confirmed,expired']
         ];
     }
 }

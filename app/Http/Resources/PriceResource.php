@@ -23,7 +23,7 @@ class PriceResource extends JsonResource
             'discount' => $this->discount,
             'final_price' => $this->final_price,
             'inventory' => $this->inventory,
-            'ingridients' => PriceIngridientResource::collection($this->whenLoaded('Ingridinets')),
+            'ingridients' => PriceIngridientResource::collection($this->whenLoaded('Ingridients')),
             'attribute_values' => AttributeValueResource::collection($this->whenLoaded('AttributeValues'))
         ];
     }
