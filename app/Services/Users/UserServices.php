@@ -109,5 +109,10 @@ class UserServices implements UserServiceInterface
 
         return $this->user->update($user, ['password' => Hash::make($data['new_password'])]);
     }
+
+    public function getAdminSession(User $user): User
+    {
+        return $this->user->getUserAccessDetail($user);
+    }
 }
 

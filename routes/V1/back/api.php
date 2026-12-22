@@ -10,6 +10,7 @@ use App\Models\Cart_item;
 use App\Http\Controllers\Api\Order\admin\OrderController;
 use App\Models\Order;
 use App\Http\Controllers\Api\Checkout\admin\CheckoutController;
+use App\Models\User;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::get('/V1/admin/reservations', [ReservationController::class, 'adminViewReservations'])->middleware('can:adminviewAnyReservation,' .Reservation::class);
@@ -22,7 +23,7 @@ Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::put('/V1/admin/reservations/complete/{reservation}', [ReservationController::class, 'completeReservation'])->middleware('can:adminCompleteReservation,' .Reservation::class);
 
     Route::get('/V1/admin/cart_items', [CartItemController::class, 'viewCartItems'])->middleware('can:adminViewCartItems,' .Cart_item::class);
-    Route::get('/V1/admin/cart_items/{user}', [CartItemController::class, 'viewCartItemByUser'])->middleware('can:adminViewCartItemsByUser,user,' .Cart_item::class);
+    Route::get('/V1/admin/cart_items/{user}', [CartItemController::class, 'viewCartItemByUser'])->middleware('can:adminViewCartItemsByUser,' . Cart_item::class . ',user');
     Route::post('/V1/admin/cart_items/create', [CartItemController::class, 'createCartItem'])->middleware('can:adminCreateCartItems,' .Cart_item::class);
     Route::patch('/V1/admin/cart_items/update/{cartItem}', [CartItemController::class, 'updateCartItem'])->middleware('can:adminUpdateCartItems,' .Cart_item::class);
     Route::delete('/V1/admin/cart_items/delete/{cartItem}', [CartItemController::class, 'deleteCartItem'])->middleware('can:adminDeleteCartItems,' .Cart_item::class);
@@ -36,4 +37,6 @@ Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::get('/V1/admin/orders/order_item/{orderItem}', [OrderController::class, 'viewOrderItem'])->middleware('can:viewOrderItem,' . Order::class . ',orderItem');
 
     Route::post('/V1/admin/checkout/{user}', [CheckoutController::class, 'checkout'])->middleware('can:adminCheckout,' .Order::class);
+
+    Route::get('/V1/admin/session', [UserController::class, 'adminSession'])->middleware('can:adminSession,' .User::class);
 });

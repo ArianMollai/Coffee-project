@@ -50,14 +50,10 @@ class AuthController extends Controller
         $accessToken=$request->cookie('access_token');
         $refreshToken=$request->cookie('refresh_token');
 
-        if(!$accessToken && !$refreshToken){
-            throw new Exception("Ypu arent logged in");
-        }
-
-        if($this->authService->Logout($accessToken, $refreshToken));
+        $this->authService->Logout($accessToken, $refreshToken);
 
         return response()->json([
             'message' => 'logged out successfully'
-        ])->withCookie(cookie()->forget('access_token'))->withCookie(cookie()->forget('refresh_token'));
+        ])->withCookie(cookie()->forget('access_token', '/'))->withCookie(cookie()->forget('refresh_token', '/'));
     }
 }

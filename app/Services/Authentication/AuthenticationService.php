@@ -46,12 +46,24 @@ class AuthenticationService implements AuthenticationServiceInterface
 
     public function HasValidTokens(?string $accessToken, ?string $refreshToken): bool
     {
-        if( $accessToken && $this->AthenticateAccessToken($accessToken)){
-            return true;
+        if($accessToken){
+            try{
+                if($this->AthenticateAccessToken($accessToken)){
+                    return true;
+                }
+            }catch(AuthenticationException $e){
+
+            }
         }
 
-        if( $refreshToken && $this->RefreshAccessToken($refreshToken)){
-            return true;
+        if($refreshToken){
+            try{
+                if($this->AuthenticateTokes($refreshToken, 'refresh')){
+                    return true;
+                }
+            }catch(AuthenticationException $e){
+
+            }
         }
 
         return false;

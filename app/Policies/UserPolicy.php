@@ -133,4 +133,9 @@ class UserPolicy
 
         return $user->HasPermission('update-users');
     }
+
+    public function adminSession(User $user): bool
+    {
+        return in_array($user->level, ['admin', 'creator'], true);
+    }
 }

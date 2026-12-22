@@ -10,7 +10,9 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Auth;
 use App\Events\UserRegistered;
-
+use Tymon\JWTAuth\Exceptions\TokenExpiredException;
+use Tymon\JWTAuth\Exceptions\TokenInvalidException;
+use Tymon\JWTAuth\Exceptions\TokenBlacklistedException;
 
 class JwtAuthService implements AuthServiceInterface
 {
@@ -71,11 +73,24 @@ class JwtAuthService implements AuthServiceInterface
         ];
     }
 
-    public function Logout(string $accessToken, string $refreshToken){
-        JWTAuth::setToken($accessToken)->invalidate() ?? throw new Exception("Error happened try again later");
-
-        JWTAuth::setToken($refreshToken)->invalidate() ?? throw new Exception("Error happened try again later");
+    public function Logout(?string $accessToken, ?string $refreshToken): bool
+    {
+        $this->invalidate($refreshToken);
+        $this->invalidate($accessToken);
 
         return true;
+    }
+
+    public function invalidate(?string $token):void
+    {
+        if(!$token){
+            return;
+        }
+
+        try{
+            JWTAuth::setToken($token)->invalidate();
+        }catch(TokenExpiredException | TokenInvalidException | TokenBlacklistedException $e){
+            
+        }
     }
 }
