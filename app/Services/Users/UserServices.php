@@ -72,8 +72,6 @@ class UserServices implements UserServiceInterface
 
     public function CreateNewUser(array $data): User
     {
-        $data['password'] = bcrypt($data['password']);
-
         $level=$data['level'];
 
         $roleIds= $data['role_ids'] ?? [];

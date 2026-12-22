@@ -44,6 +44,6 @@ class PriceService implements PriceServiceInterface
 
     public function SyncIngridients(Price $price, array $ingridients)
     {
-        return $price->Ingridinets()->sync($ingridients);
+        return $price->Ingridients()->sync($ingridients);
     }
 }

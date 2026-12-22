@@ -13,5 +13,6 @@ interface IngridientRepositoryInterface
     public function UpdateIngridient(Ingridient $ingridient, array $data): Ingridient;
     public function DeleteIngridient(Ingridient $ingridient);
     public function IncrementQuantity(Ingridient $ingridient, float $amount): void;
-    public function DecrementQuantity(Ingridient $ingridient, float $amount): void;
+    public function DecrementQuantity(Ingridient $ingridient, float $amount): bool;
+    public function getIngridientsByIds(array $ids): Collection;
 }

@@ -26,7 +26,7 @@ class ReservationPolicy
             return true;
         }
 
-        return $this->HasPermission('view-reservations');
+        return $user->HasPermission('view-reservations');
     }
 
     /**

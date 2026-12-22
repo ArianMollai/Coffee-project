@@ -24,10 +24,10 @@ Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::delete('/V1/front/cart_items/delete/{cartItem}', [CartItemController::class, 'deleteCartItem'])->middleware('can:delete,cartItem,' .Cart_item::class);
 
     Route::get('/V1/front/orders', [OrderController::class, 'viewOrdersByUser'])->middleware('can:viewOrdersByUser,' .Order::class);
-    Route::get('/V1/front/orders/{order}', [OrderController::class, 'viewOrder'])->middleware('can:viewOrder,order,' .Order::class);
-    Route::patch('/V1/front/orders/update/{order}', [OrderController::class, 'updateOrder'])->middleware('can:updateOrder,order,' .Order::class);
-    Route::patch('/V1/front/orders/cancel/{order}', [OrderController::class, 'cancelOrder'])->middleware('can:cancelOrder,order,' .Order::class);
-    Route::patch('/V1/front/orders/{order_item}', [OrderController::class, 'viewOrderItem'])->middleware('can:viewOrderItem,order_item,' .Order::class);
+    Route::get('/V1/front/orders/{order}', [OrderController::class, 'viewOrder'])->middleware('can:viewOrder,' . Order::class . ',order');
+    Route::patch('/V1/front/orders/update/{order}', [OrderController::class, 'updateOrder'])->middleware('can:updateOrder,' . Order::class . ',order');
+    Route::patch('/V1/front/orders/cancel/{order}', [OrderController::class, 'cancelOrder'])->middleware('can:cancelOrder,' . Order::class . ',order');
+    Route::get('/V1/front/orders/order_items/{order_item}', [OrderController::class, 'viewOrderItem'])->middleware('can:viewOrderItem,' . Order::class . ',order_item');
 
     Route::post('/V1/front/checkout', [CheckoutController::class, 'checkout']);
 });

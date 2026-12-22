@@ -62,4 +62,9 @@ class OrderRepository implements OrderRepositoryInterface
 
         return $order->load(['orderItems', 'user']);
     }
+
+    public function viewOrderItemsByOrder(Order $order): Collection
+    {
+        return $order->orderItems()->with('Price.Ingridients')->get();
+    }
 }

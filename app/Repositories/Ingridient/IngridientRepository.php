@@ -4,7 +4,6 @@ namespace App\Repositories\Ingridient;
 
 use Illuminate\Support\Collection;
 use App\Models\Ingridient;
-use App\Models\IngridientPurchases;
 use App\Repositories\Ingridient\Contract\IngridientRepositoryInterface;
 
 class IngridientRepository implements IngridientRepositoryInterface
@@ -21,7 +20,7 @@ class IngridientRepository implements IngridientRepositoryInterface
         return Ingridient::with('Unit')->get();
     }
 
-    public function ViewIngridient(int $id): ?Ingridient
+    public function ViewIngridient(int $id): Ingridient
     {
         return Ingridient::with('Unit')->findOrFail($id);
     }
@@ -40,17 +39,31 @@ class IngridientRepository implements IngridientRepositoryInterface
         return $ingridient->load('Unit');
     }
 
-    public function DeleteIngridient(Ingridient $ingridient){
+    public function DeleteIngridient(Ingridient $ingridient): bool
+    {
         return $ingridient->delete();
     }
 
     public function IncrementQuantity(Ingridient $ingridient, float $amount): void
     {
+        if($amount<=0 || !is_finite($amount)){
+            throw new Exception("Invalid amount");
+        }
+
         $ingridient->increment('quantity', $amount);
     }
 
-    public function DecrementQuantity(Ingridient $ingridient, float $amount): void
+    public function DecrementQuantity(Ingridient $ingridient, float $amount): bool
     {
-        $ingridient->decrement('quantity', $amount);
+        if($amount<=0 || !is_finite($amount)){
+            throw new Exception("Invalid amount");
+        }
+
+        return Ingridient::where('id', $ingridient->id)->where('quantity', '>=', $amount)->decrement('quantity', $amount) > 0;
+    }
+
+    public function getIngridientsByIds(array $ids): Collection
+    {
+        return Ingridient::whereIn('id', $ids)->get();
     }
 }

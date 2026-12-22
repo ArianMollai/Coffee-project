@@ -9,13 +9,18 @@ use App\Models\Order;
 use App\Models\Order_item;
 use App\Services\Order\Constract\OrderServiceInterface;
 use Exception;
+use App\Services\Inventory\Contract\InventoryServiceInterface;
+use Illuminate\Support\Facades\DB;
 
 class OrderService implements OrderServiceInterface
 {
     /**
      * Create a new class instance.
      */
-    public function __construct(private OrderRepositoryInterface $orderRepository)
+    public function __construct(
+        private OrderRepositoryInterface $orderRepository,
+        private InventoryServiceInterface $inventoryService
+        )
     {}
 
     public function viewOrders(): Collection
@@ -51,20 +56,40 @@ class OrderService implements OrderServiceInterface
 
     public function updateOrderStatus(Order $order, string $status): ?Order
     {
-        $allowedTransitions = [
-            'pending' => ['confirmed'],
-            'confirmed' => ['preparing'],
-            'preparing' => ['ready'],
-            'ready' => ['completed'],
-            'completed' => [],
-            'cancelled' => []
-        ];
+        return DB::transaction(function() use($order, $status){
+            $allowedTransitions = [
+                'pending' => ['confirmed'],
+                'confirmed' => ['preparing'],
+                'preparing' => ['ready'],
+                'ready' => ['completed'],
+                'completed' => [],
+                'cancelled' => []
+            ];
 
-        if(!in_array($status, $allowedTransitions[$order->status] ?? [], true)){
-            throw new Exception("This transition is not defined");
-        }
+            if(!in_array($status, $allowedTransitions[$order->status] ?? [], true)){
+                throw new Exception("This transition is not defined");
+            }
 
-        return $this->orderRepository->updateOrderStatus($order, $status);
+            if($order->status === "pending" && $status === "confirmed"){
+                $orderItems = $this->orderRepository->viewOrderItemsByOrder($order);
+                if($orderItems->isEmpty()){
+                    throw new Exception("Order has no items");
+                }
+
+/*                 if(!$this->inventoryService->checkAvailability($orderItems)){
+                    throw new Exception("Insufficient ingredient stock");
+                } */
+
+                $this->inventoryService->deductStock($orderItems);
+            }
+
+            $updatedOrder = $this->orderRepository->updateOrderStatus($order, $status);
+            if(!$updatedOrder){
+                throw new Exception("Failed to update order status");
+            }
+
+            return $updatedOrder;
+        });
     }
 
     public function cancelOrder(Order $order, string $reason): ?Order

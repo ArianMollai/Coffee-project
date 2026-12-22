@@ -15,4 +15,5 @@ interface OrderRepositoryInterface
     public function updateOrder(Order $order, array $data): ?Order;
     public function createOrderItems(Order $order, array $data): void;
     public function updateOrderStatus(Order $order, string $status): ?Order;
+    public function viewOrderItemsByOrder(Order $order): Collection;
 }

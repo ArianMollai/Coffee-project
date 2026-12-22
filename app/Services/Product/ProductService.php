@@ -82,9 +82,9 @@ class ProductService implements ProductServiceInterface
                     $storedPaths=$images->pluck('path')->all();
                 }
 
-                $product->load(['Categories', 'Prices.Ingridinets', 'Prices.AttributeValues.Attribute', 'Images']);
+                $product->load(['Categories', 'Prices.Ingridients', 'Prices.AttributeValues.Attribute', 'Images']);
 
-                $pivots=$product->Prices->flatMap->Ingridinets->pluck('pivot');
+                $pivots=$product->Prices->flatMap->Ingridients->pluck('pivot');
                 (new \Illuminate\Database\Eloquent\Collection($pivots))->load('Unit');
 
                 return $product;
@@ -210,9 +210,9 @@ class ProductService implements ProductServiceInterface
                 $this->imageService->SetPrimary($product, $data['primary_image_index']);
             } */
 
-            $product->load(['Categories', 'Prices.Ingridinets', 'Prices.AttributeValues.Attribute']);
+            $product->load(['Categories', 'Prices.Ingridients', 'Prices.AttributeValues.Attribute']);
 
-            $pivots=$product->Prices->flatMap->Ingridinets->pluck('pivot');
+            $pivots=$product->Prices->flatMap->Ingridients->pluck('pivot');
             (new \Illuminate\Database\Eloquent\Collection($pivots))->load('Unit');
 
             return $product;
