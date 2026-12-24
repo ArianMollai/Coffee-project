@@ -24,7 +24,24 @@ class CreateCartItemRequest extends FormRequest
     {
         return [
             'price_id' => ['required', 'integer', 'exists:prices,id'],
-            'quantity' => ['required', 'integer', 'min:1']
+            'quantity' => ['required', 'integer', 'min:1'],
+            'extras' => [
+                'sometimes',
+                'array'
+            ],
+
+            'extras.*.extra_id' => [
+                'required',
+                'integer',
+                'distinct',
+                'exists:extras,id'
+            ],
+
+            'extras.*.quantity' => [
+            'required',
+            'integer',
+            'min:1'
+            ],
         ];
     }
 }

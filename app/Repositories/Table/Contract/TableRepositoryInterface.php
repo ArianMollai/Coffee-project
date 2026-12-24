@@ -13,4 +13,5 @@ interface TableRepositoryInterface
     public function UpdateTable(Table $table, array $data): ?Table;
     public function DeleteTable(Table $table);
     public function FindTablePrice(Table $tableId);
+    public function findByUuid(string $uuid): ?Table;
 }

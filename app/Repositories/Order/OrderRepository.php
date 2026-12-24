@@ -6,18 +6,20 @@ use Illuminate\Support\Collection;
 use App\Models\Order;
 use App\Models\Order_item;
 Use App\Models\User;
-use App\Repositories\Order\Constract\OrderRepositoryInterface;
+use App\Repositories\Order\Contract\OrderRepositoryInterface;
+use App\Models\OrderExtra;
+use Exception;
 
 class OrderRepository implements OrderRepositoryInterface
 {
     public function viewOrders(): Collection
     {
-        return Order::with(['user', 'orderItems'])->latest()->get();
+        return Order::with(['user', 'orderItems', 'orderExtras', 'reservation.Table'])->latest()->get();
     }
 
     public function viewOrdersByUser(User $user): Collection
     {
-        return $user->Orders()->with('orderItems')->latest()->get();
+        return $user->Orders()->with(['orderItems', 'orderExtras', 'user', 'reservation.Table'])->latest()->get();
     }
 
     public function createOrder(User $user, array $data): Order
@@ -37,7 +39,7 @@ class OrderRepository implements OrderRepositoryInterface
             throw new Exception("couldnt update order");
         }
 
-        return $order->load(['orderItems', 'user']);
+        return $order->load(['orderItems', 'orderExtras', 'user', 'reservation.Table']);
     }
 
     public function createOrderItems(Order $order, array $data): void
@@ -60,11 +62,39 @@ class OrderRepository implements OrderRepositoryInterface
     {
         $order->update(['status' => $status]);
 
-        return $order->load(['orderItems', 'user']);
+        return $order->load(['orderItems', 'orderExtras', 'user', 'reservation.Table']);
     }
 
     public function viewOrderItemsByOrder(Order $order): Collection
     {
         return $order->orderItems()->with('Price.Ingridients')->get();
+    }
+
+    public function createOrderExtras(Order $order, array $data): void
+    {
+        if (empty($data)) {
+            return;
+        }
+
+        $now = now();
+
+        $extras = array_map(function ($extra) use ($order, $now) {
+
+            return array_merge($extra, [
+                'order_id' => $order->id,
+                'created_at' => $now,
+                'updated_at' => $now
+            ]);
+
+        }, $data);
+
+        if (!OrderExtra::insert($extras)) {
+            throw new Exception("Failed to create order extras");
+        }
+    }
+
+    public function viewOrderExtrasByOrder(Order $order): Collection
+    {
+        return $order->orderExtras;
     }
 }

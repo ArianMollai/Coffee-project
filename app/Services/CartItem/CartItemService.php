@@ -15,6 +15,8 @@ use App\Services\Users\Contracts\UserServiceInterface;
 use App\Services\CartItem\Contract\CartItemServiceInterface;
 use Throwable;
 use Exception;
+use App\Services\CartExtra\Contract\CartExtraServiceInterface;
+use Illuminate\Support\Facades\DB;
 
 class CartItemService implements CartItemServiceInterface
 {
@@ -26,7 +28,8 @@ class CartItemService implements CartItemServiceInterface
         private ProductServiceInterface $productService,
         private PriceServiceInterface $priceservice,
         private UserServiceInterface $userService,
-        private CartServiceInterface $cartService
+        private CartServiceInterface $cartService,
+        private CartExtraServiceInterface $cartExtraService
         )
     {}
 
@@ -48,7 +51,7 @@ class CartItemService implements CartItemServiceInterface
 
         $price=$this->priceservice->ViewPrice($data['price_id']) ?? throw new ModelNotFoundException("There is no price for this id");
 
-        if($this->cartItemRepository->findCartItembyPrice($price->id)){
+        if($this->cartItemRepository->findCartItembyPrice($cart, $price->id)){
             throw new Exception("This item has been added before");
         }
 
@@ -88,5 +91,26 @@ class CartItemService implements CartItemServiceInterface
         }catch(Throwable $e){
             throw new Exception("somthing went wrong try again later");
         }
+    }
+
+    public function createCartItemWithExtras(User $user, array $data): Cart_item
+    {
+        return DB::transaction(function () use ($user, $data) {
+
+            $extras = $data['extras'] ?? [];
+
+            $cartItem = $this->createCartItem([
+                'user_id' => $user->id,
+                'price_id' => $data['price_id'],
+                'quantity' => $data['quantity']
+            ]);
+
+            foreach ($extras as $extra) {
+
+                $this->cartExtraService->addOrIncrementCartExtra($user, $extra);
+            }
+
+            return $cartItem;
+        });
     }
 }

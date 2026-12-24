@@ -63,4 +63,14 @@ class ReservationRepository implements ReservationRepositoryInterface
             });
         })->where('starts_at', '<', $endsAt)->where('ends_at', '>', $startsAt)->exists();
     }
+
+    public function findActiveReservation(User $user, Table $table): ?Reservation
+    {
+        return Reservation::where('user_id', $user->id)->where('table_id', $table->id)->where('status', 'confirmed')->where('starts_at', '<=', now())->where('ends_at', '>', now())->first();
+    }
+
+    public function findOrderableReservation(User $user, int $reservation_id): ?Reservation
+    {
+        return Reservation::where('id', $reservation_id)->where('user_id', $user->id)->where('status', 'confirmed')->where('ends_at', '>', now())->first();
+    }
 }

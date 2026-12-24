@@ -25,9 +25,7 @@ class CartItemController extends Controller
     public function createCartItems(CreateCartItemRequest $request){
         $validatedRequest=$request->validated();
 
-        $validatedRequest['user_id']=auth()->id();
-
-        return new CartItemResource($this->cartItemService->createCartItem($validatedRequest));
+        return new CartItemResource($this->cartItemService->createCartItemWithExtras($request->user(), $validatedRequest));
     }
 
     public function updateCartItems(Cart_item $cartItem, CreateCartItemRequest $request){

@@ -72,4 +72,9 @@ class TableService implements TableServiceInterface
 
         return $this->tableRepository->FindTablePrice($table);
     }
+
+    public function getTableByUuid(string $uuid): ?Table
+    {
+        return $this->tableRepository->findByUuid($uuid) ?? throw new ModelNotFoundException("Table not found");
+    }
 }

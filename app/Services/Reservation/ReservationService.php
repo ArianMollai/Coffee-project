@@ -107,4 +107,14 @@ class ReservationService implements ReservationServiceInterface
 
         return $this->reserveRepository->UpdateReservation($reservation, ['status' => 'confirmed', 'payment_expires_at' => null]);
     }
+
+    public function getActiveReservation(User $user, Table $table): Reservation
+    {
+        return $this->reserveRepository->findActiveReservation($user, $table);
+    }
+
+    public function getOrderableReservation(User $user, int $reservationId): ?Reservation
+    {
+        return $this->reserveRepository->findOrderableReservation($user, $reservationId) ?? throw new Exception("No valid reservation found");
+    }
 }

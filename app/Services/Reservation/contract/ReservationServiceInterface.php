@@ -18,4 +18,6 @@ interface ReservationServiceInterface
     public function UpdateReservation(Reservation $reservation, array $data): ?Reservation;
     public function DeleteReservation(Reservation $reservation);
     public function completeReservation(Reservation $reservation): Reservation;
+    public function getActiveReservation(User $user, Table $table): Reservation;
+    public function getOrderableReservation(User $user, int $reservationId): ?Reservation; 
 }

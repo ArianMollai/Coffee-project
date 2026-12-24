@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\MenuController;
 
 
 /* ************* USER ***************** */
@@ -23,6 +24,7 @@ Route::middleware(['guest.jwt', 'throttle:login'])->group(function (){
     Route::post('/users/login', [AuthController::class, 'login'])->name('users.login');
     Route::post('/users/admin/login', [AuthController::class, 'adminLogin'])->name('users.admin.login');
 });
+
 
 require __DIR__ . "/admin.php";
 require __DIR__ . "/V1/front/api.php";

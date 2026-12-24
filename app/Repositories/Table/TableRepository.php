@@ -44,4 +44,9 @@ class TableRepository implements TableRepositoryInterface
     {
         return $table->Prices;
     }
+
+    public function findByUuid(string $uuid): ?Table
+    {
+        return Table::where('uuid', $uuid)->first();
+    }
 }

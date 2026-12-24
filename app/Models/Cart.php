@@ -3,8 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use All\Models\User;
+use App\Models\User;
 use App\Models\Cart_item;
+use App\Models\CartExtra;
 
 class Cart extends Model
 {
@@ -17,5 +18,9 @@ class Cart extends Model
 
     public function cart_items(){
         return $this->hasMany(Cart_item::class, 'cart_id');
+    }
+
+    public function cartExtras(){
+        return $this->hasMany(CartExtra::class);
     }
 }

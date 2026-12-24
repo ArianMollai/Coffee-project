@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Order\admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Services\Order\Constract\OrderServiceInterface;
+use App\Services\Order\Contract\OrderServiceInterface;
 use App\Http\Resources\OrderResource;
 use App\Http\Requests\Order\UpdateOrderRequest;
 use App\Models\Order;
