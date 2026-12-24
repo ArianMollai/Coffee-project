@@ -8,6 +8,7 @@ use App\Models\Extra;
 use App\Services\Extra\Contract\ExtraServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Exception;
+use Illuminate\Support\Facades\DB;
 
 class ExtraService implements ExtraServiceInterface
 {
@@ -29,7 +30,10 @@ class ExtraService implements ExtraServiceInterface
 
     public function CreateExtra(array $data): Extra
     {
-        $extra =$this->extraRepository->CreateExtra($data) ?? throw new Exception("couldnt create extra");
+        $extra =$this->extraRepository->CreateExtra([
+            'name' => $data['name'],
+            'price' => $data['price']
+        ]) ?? throw new Exception("couldnt create extra");
 
         $this->SyncProducts($extra, $data['product_id']);
 
@@ -41,7 +45,7 @@ class ExtraService implements ExtraServiceInterface
         $extra=$this->ViewExtra($extraId) ?? throw new ModelNotFoundException("No Extra found");
 
         if(isset($data['product_id'])){
-            $this->$this->SyncProducts($extra, $data['product_id']);
+            $this->SyncProducts($extra, $data['product_id']);
         }
         
         return $this->extraRepository->UpdateExtra($extra, $data);

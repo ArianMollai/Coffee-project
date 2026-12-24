@@ -15,5 +15,5 @@ interface CartItemsRepositoryInterface
     public function updateCartItem(Cart_item $cartItem, array $data): ?Cart_item;
     public function deleteCartItem(Cart_item $cartItem): bool;
     public function viewCartItemByUser(User $user): Collection;
-    public function findCartItembyPrice(int $priceId): ?Cart_item;
+    public function findCartItembyPrice(Cart $cart, int $priceId): ?Cart_item;
 }

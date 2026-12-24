@@ -2,12 +2,12 @@
 
 namespace App\Services\Order;
 
-use App\Repositories\Order\Constract\OrderRepositoryInterface;
+use App\Repositories\Order\Contract\OrderRepositoryInterface;
 use Illuminate\Support\Collection;
 use App\Models\User;
 use App\Models\Order;
 use App\Models\Order_item;
-use App\Services\Order\Constract\OrderServiceInterface;
+use App\Services\Order\Contract\OrderServiceInterface;
 use Exception;
 use App\Services\Inventory\Contract\InventoryServiceInterface;
 use Illuminate\Support\Facades\DB;
@@ -125,5 +125,15 @@ class OrderService implements OrderServiceInterface
             'refund_amount' => $refundAmount,
             'cancelled_at' => now()
         ]);
+    }
+
+    public function createOrderExtras(Order $order, array $data): void
+    {
+        $this->orderRepository->createOrderExtras($order, $data);
+    }
+
+    public function viewOrderExtrasByOrder(Order $order): Collection
+    {
+        return $this->orderRepository->viewOrderExtrasByOrder($order);
     }
 }

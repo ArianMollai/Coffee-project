@@ -13,4 +13,5 @@ interface TableServiceInterface
     public function UpdateTable(int $id, array $data): ?Table;
     public function DeleteTable(int $id);
     public function FindTablePrice(int $tableId);
+    public function getTableByUuid(string $uuid): ?Table;
 }

@@ -15,7 +15,10 @@ use App\Http\Requests\CartItem\AdminUpdateCartIemRequest;
 
 class CartItemController extends Controller
 {
-    public function __construct(private CartItemServiceInterface $cartItemService){}
+    public function __construct(
+        private CartItemServiceInterface $cartItemService,
+        private UserServiceInterface $userService
+        ){}
     
     public function viewCartItems(){
         return CartItemResource::collection($this->cartItemService->viewCartItems());
@@ -28,7 +31,9 @@ class CartItemController extends Controller
     public function createCartItem(AdminCreateCartItemRequest $request){
         $validatedRequest=$request->validated();
 
-        return new CartItemResource($this->cartItemService->createCartItem($validatedRequest));
+        $user = $this->userService->get($data['user_id']);
+
+        return new CartItemResource($this->cartItemService->createCartItemWithExtras($user, $validatedRequest));
     }
 
     public function updateCartItem(Cart_item $cartItem, AdminUpdateCartIemRequest $request){

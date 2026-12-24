@@ -11,6 +11,8 @@ use App\Http\Controllers\Api\Order\admin\OrderController;
 use App\Models\Order;
 use App\Http\Controllers\Api\Checkout\admin\CheckoutController;
 use App\Models\User;
+use App\Http\Controllers\Api\CartExtra\admin\CartExtraController;
+use App\Models\CartExtra;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::get('/V1/admin/reservations', [ReservationController::class, 'adminViewReservations'])->middleware('can:adminviewAnyReservation,' .Reservation::class);
@@ -39,4 +41,8 @@ Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::post('/V1/admin/checkout/{user}', [CheckoutController::class, 'checkout'])->middleware('can:adminCheckout,' .Order::class);
 
     Route::get('/V1/admin/session', [UserController::class, 'adminSession'])->middleware('can:adminSession,' .User::class);
+
+    Route::get('/V1/admin/cart_extras/{user}', [CartExtraController::class, 'viewCartExtrasByUser'])->middleware('can:adminViewCartExtras,' . CartExtra::class);
+    Route::patch('/V1/admin/cart_extras/{user}/update/{cartExtra}', [CartExtraController::class, 'updateCartExtra'])->middleware('can:adminUpdateCartExtra,' . CartExtra::class);
+    Route::delete('/V1/admin/cart_extras/{user}/delete/{cartExtra}', [CartExtraController::class, 'deleteCartExtra'])->middleware('can:adminDeleteCartExtra,' . CartExtra::class);
 });

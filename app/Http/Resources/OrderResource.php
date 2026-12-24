@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\UserResource;
 use App\Http\Resources\OrderItemsResource;
+use App\Http\Resources\ReservationResource;
+use App\Http\Resources\OrderExtraResource;
 
 class OrderResource extends JsonResource
 {
@@ -18,13 +20,16 @@ class OrderResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'created_by' =>new UserResource($this->whenLoaded('user')),
+            'created_by' => $this->created_by,
             'order_type' => $this->order_type,
             'delivery_address' => $this->delivery_address,
             'postal_code' => $this->postal_code,
             'phone_number' => $this->phone_number,
             'status' => $this->status,
-            'order_items' => OrderItemsResource::collection($this->whenLoaded('orderItems'))
+            'order_items' => OrderItemsResource::collection($this->whenLoaded('orderItems')),
+            'reservation'  => new ReservationResource($this->whenLoaded('reservation')),
+            'total_amount' => $this->total_amount,
+            'order_extras' => OrderExtraResource::collection($this->whenLoaded('orderExtras')),
         ];
     }
 }

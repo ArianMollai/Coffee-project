@@ -56,8 +56,8 @@ class CartItemsRepository implements CartItemsRepositoryInterface
         return $cartItem->delete();
     }
 
-    public function findCartItembyPrice(int $priceId): ?Cart_item
+    public function findCartItembyPrice(Cart $cart, int $priceId): ?Cart_item
     {
-       return $cartItem = Cart_item::where('price_id', $priceId)->first();
+       return $cart->Cart_items()->where('price_id', $priceId)->first();
     }
 }

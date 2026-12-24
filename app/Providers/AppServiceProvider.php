@@ -88,14 +88,23 @@ use App\Services\CartItem\Contract\CartItemServiceInterface;
 use App\Services\CartItem\CartItemService;
 use App\Models\Order;
 use App\Policies\OrderPolicy;
-use App\Repositories\Order\Constract\OrderRepositoryInterface;
+use App\Repositories\Order\Contract\OrderRepositoryInterface;
 use App\Repositories\Order\OrderRepository;
-use App\Services\Order\Constract\OrderServiceInterface;
+use App\Services\Order\Contract\OrderServiceInterface;
 use App\Services\Order\OrderService;
 use App\Services\Checkout\Contract\CheckoutServiceInterface;
 use App\Services\Checkout\CheckoutService;
 use App\Services\Inventory\Contract\InventoryServiceInterface;
 use App\Services\Inventory\InventoryService;
+use App\Repositories\CartExtra\Contract\CartExtraRepositoryInterface;
+use App\Repositories\CartExtra\CartExtraRepository;
+use App\Services\CartExtra\Contract\CartExtraServiceInterface;
+use App\Services\CartExtra\CartExtraService;
+use App\Policies\CartExtraPolicy;
+use App\Models\CartExtra;
+use App\Services\Menu\Contract\MenuServiceInterface;
+use App\Services\Menu\MenuService;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -145,6 +154,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(OrderServiceInterface::class, OrderService::class);
         $this->app->bind(CheckoutServiceInterface::class, CheckoutService::class);
         $this->app->bind(InventoryServiceInterface::class, InventoryService::class);
+        $this->app->bind(CartExtraRepositoryInterface::class, CartExtraRepository::class);
+        $this->app->bind(CartExtraServiceInterface::class, CartExtraService::class);
+        $this->app->bind(MenuServiceInterface::class, MenuService::class);
     }
 
     /**
@@ -155,6 +167,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Cart_item::class, CartItemPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
+        Gate::policy(CartExtra::class, CartExtraPolicy::class);
 
         Relation::enforceMorphMap([
             'product' => \App\Models\Product::class

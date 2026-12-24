@@ -17,4 +17,6 @@ interface ReservationRepositoryInterface
     public function UpdateReservation(Reservation $reservation, array $data): ?Reservation;
     public function DeleteReservation(Reservation $reservation): bool;
     public function CheckTableIsAvailble(int $tableId, string $startsAt, string $endsAt);
+    public function findActiveReservation(User $user, Table $table): ?Reservation;
+    public function findOrderableReservation(User $user, int $reservation_id): ?Reservation;
 }
