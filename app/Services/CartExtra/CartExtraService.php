@@ -131,10 +131,10 @@ class CartExtraService implements CartExtraServiceInterface
         $cartExtra = $this->cartExtraRepository->findCartExtraByExtra($cart, $data['extra_id']);
 
         if ($cartExtra) {
-            return $this->updateCartExtra($user, $cartExtra, ['quantity' => $cartExtra->quantity + $data['quantity']]
-        );
+            return $this->updateCartExtra($user, $cartExtra, ['quantity' => $cartExtra->quantity + $data['quantity']]);
+        }
+        
+        return $this->createCartExtra($user, $data);
     }
 
-    return $this->createCartExtra($user, $data);
-}
 }
