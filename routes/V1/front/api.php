@@ -13,6 +13,8 @@ use App\Http\Controllers\Api\Checkout\front\CheckoutController;
 use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\CartExtra\front\CartExtraController;
 use App\Models\CartExtra;
+use App\Http\Controllers\Api\Wallet\Front\WalletController;
+use App\Http\Controllers\Api\WalletTransaction\Front\WalletTransactionController;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::get('/V1/front/reservations/{reservation}', [ReservationController::class, 'ViewReservation'])->middleware('can:viewReservations,reservation,' .Reservation::class);
@@ -39,6 +41,12 @@ Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::get('/V1/front/cart_extras', [CartExtraController::class, 'viewCartExtrasByUser']);
     Route::patch('/V1/front/cart_extras/update/{cartExtra}', [CartExtraController::class, 'updateCartExtra'])->middleware('can:update,cartExtra');
     Route::delete('/V1/front/cart_extras/delete/{cartExtra}', [CartExtraController::class, 'deleteCartExtra'])->middleware('can:delete,cartExtra');
+
+    Route::get('/V1/front/wallets', [WalletController::class, 'viewWalletByUser']);
+
+    Route::get('/V1/front/wallet_transactions', [WalletTransactionController::class, 'viewMyTransactions']);
+/*     Route::post('/V1/front/wallet_transactions/deposit', [WalletTransactionController::class, 'deposit']);
+    Route::post('/V1/front/wallet_transactions/withdraw', [WalletTransactionController::class, 'withdraw']); */
 });
 
 Route::get('/V1/front/menu/{uuid}', [MenuController::class, 'viewMenu'])->middleware('throttle:api');

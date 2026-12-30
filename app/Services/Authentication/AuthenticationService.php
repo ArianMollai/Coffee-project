@@ -38,6 +38,7 @@ class AuthenticationService implements AuthenticationServiceInterface
         }
 
         if(! $user || $payload->get('type') !== $expectedType){
+
             throw new AuthenticationException('Invalid or expired token 3.');
         }
 
