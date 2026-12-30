@@ -93,6 +93,13 @@ class PermissionSeeder extends Seeder
             ['name' => 'update_status-orders', 'type' => 'order'],
             ['name' => 'cancel-orders', 'type' => 'order'],
 
+            //--------------------------------------------------------
+
+            ['name' => 'view-wallets', 'type' => 'wallet'],
+            ['name' => 'update_status-wallets', 'type' => 'wallet'],
+            ['name' => 'delete-wallets', 'type' => 'wallet'],
+            ['name' => 'deposit', 'type' => 'wallet'],
+            ['name' => 'withdraw', 'type' => 'wallet']
         ];
 
         foreach($permissions as $permission){

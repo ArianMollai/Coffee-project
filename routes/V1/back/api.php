@@ -13,6 +13,10 @@ use App\Http\Controllers\Api\Checkout\admin\CheckoutController;
 use App\Models\User;
 use App\Http\Controllers\Api\CartExtra\admin\CartExtraController;
 use App\Models\CartExtra;
+use App\Http\Controllers\Api\Wallet\Admin\WalletController;
+use App\Models\Wallet;
+use App\Http\Controllers\Api\WalletTransaction\Admin\WalletTransactionController;
+
 
 Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::get('/V1/admin/reservations', [ReservationController::class, 'adminViewReservations'])->middleware('can:adminviewAnyReservation,' .Reservation::class);
@@ -45,4 +49,16 @@ Route::middleware(['jwt', 'throttle:api'])->group(function(){
     Route::get('/V1/admin/cart_extras/{user}', [CartExtraController::class, 'viewCartExtrasByUser'])->middleware('can:adminViewCartExtras,' . CartExtra::class);
     Route::patch('/V1/admin/cart_extras/{user}/update/{cartExtra}', [CartExtraController::class, 'updateCartExtra'])->middleware('can:adminUpdateCartExtra,' . CartExtra::class);
     Route::delete('/V1/admin/cart_extras/{user}/delete/{cartExtra}', [CartExtraController::class, 'deleteCartExtra'])->middleware('can:adminDeleteCartExtra,' . CartExtra::class);
+
+    Route::get('/V1/admin/wallets', [WalletController::class, 'viewWallets'])->middleware('can:viewAny,' .Wallet::class);
+    Route::get('/V1/admin/wallets/{user}', [WalletController::class, 'viewWalletByUser'])->middleware('can:view,' .Wallet::class);
+    Route::patch('/V1/admin/wallets/update/status/{wallet}', [WalletController::class, 'updateWalletStatus'])->middleware('can:updateStatus,' .Wallet::class);
+    Route::delete('/V1/admin/wallets/delete/{wallet}', [WalletController::class, 'deleteWallet'])->middleware('can:delete,' . Wallet::class . ',wallet');
+
+    Route::get('/V1/admin/wallet_transactions', [WalletTransactionController::class, 'viewTransactions'])->middleware('can:viewAny,' .Wallet::class);
+    Route::get('/V1/admin/wallet_transactions/{walletTransaction}', [WalletTransactionController::class, 'viewWalletTransaction'])->middleware('can:viewAny,' .Wallet::class);
+    Route::get('/V1/admin/wallet_transactions/wallet/{wallet}', [WalletTransactionController::class, 'viewTransactionByWallet'])->middleware('can:viewAny,' .Wallet::class);
+    Route::get('/V1/admin/wallet_transactions/user/{user}', [WalletTransactionController::class, 'viewTransactionByUser'])->middleware('can:viewAny,' .Wallet::class);
+    Route::post('/V1/admin/wallet_transactions/deposit/{user}', [WalletTransactionController::class, 'deposit'])->middleware('can:deposit,' .Wallet::class);
+    Route::post('/V1/admin/wallet_transactions/withdraw/{user}', [WalletTransactionController::class, 'withdraw'])->middleware('can:withdraw,' .Wallet::class);
 });

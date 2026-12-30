@@ -104,7 +104,16 @@ use App\Policies\CartExtraPolicy;
 use App\Models\CartExtra;
 use App\Services\Menu\Contract\MenuServiceInterface;
 use App\Services\Menu\MenuService;
-
+use App\Models\Wallet;
+use App\Policies\WalletPolicy;
+use App\Repositories\Wallet\Contract\WalletRepositoryInterface;
+use App\Repositories\Wallet\WalletRepository;
+use App\Services\Wallet\Contract\WalletServiceInterface;
+use App\Services\Wallet\WalletService;
+use App\Repositories\WalletTransaction\Contract\WalletTransactionRepositoryInterface;
+use App\Repositories\WalletTransaction\WalletTransactionRepository;
+use App\Services\WalletTransaction\Contract\WalletTransactionServiceInterface;
+use App\Services\WalletTransaction\WalletTransactionService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -157,6 +166,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CartExtraRepositoryInterface::class, CartExtraRepository::class);
         $this->app->bind(CartExtraServiceInterface::class, CartExtraService::class);
         $this->app->bind(MenuServiceInterface::class, MenuService::class);
+        $this->app->bind(WalletRepositoryInterface::class, WalletRepository::class);
+        $this->app->bind(WalletServiceInterface::class, WalletService::class);
+        $this->app->bind(WalletTransactionRepositoryInterface::class, WalletTransactionRepository::class);
+        $this->app->bind(WalletTransactionServiceInterface::class, WalletTransactionService::class);
     }
 
     /**
@@ -168,6 +181,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Cart_item::class, CartItemPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
         Gate::policy(CartExtra::class, CartExtraPolicy::class);
+        Gate::policy(Wallet::class, WalletPolicy::class);
 
         Relation::enforceMorphMap([
             'product' => \App\Models\Product::class

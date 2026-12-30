@@ -14,7 +14,7 @@ use App\Models\Role;
 use App\Models\Cart;
 use App\Models\Reservation;
 use App\Models\Order;
-
+use App\Models\Wallet;
 
 #[Guarded(['id'])]
 #[Hidden(['password', 'remember_token'])]
@@ -64,5 +64,9 @@ class User extends Authenticatable implements JWTSubject
 
     public function Orders(){
         return $this->hasMany(Order::class, 'user_id');
+    }
+
+    public function wallet(){
+        return $this->hasOne(Wallet::class, 'user_id');
     }
 }
