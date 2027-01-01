@@ -22,6 +22,11 @@ class OrderRepository implements OrderRepositoryInterface
         return $user->Orders()->with(['orderItems', 'orderExtras', 'user', 'reservation.Table'])->latest()->get();
     }
 
+    public function findOrderForUpdate(int $orderId): Order
+    {
+        return Order::lockForUpdate()->findOrFail($orderId);
+    }
+
     public function createOrder(User $user, array $data): Order
     {
         $order = $user->Orders()->make($data);
@@ -96,5 +101,18 @@ class OrderRepository implements OrderRepositoryInterface
     public function viewOrderExtrasByOrder(Order $order): Collection
     {
         return $order->orderExtras;
+    }
+
+    public function markAsPaid(Order $order): Order
+    {
+        if(!$order->update([
+            'status' => 'pending',
+            'paid_at' => now(),
+            'payment_expires_at' => null
+        ])){
+            throw new Exception("Failed to update order payment status");
+        }
+
+        return $order;
     }
 }

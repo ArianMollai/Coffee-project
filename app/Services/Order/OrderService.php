@@ -33,6 +33,11 @@ class OrderService implements OrderServiceInterface
         return $this->orderRepository->viewOrdersByUser($user);
     }
 
+    public function findOrderForUpdate(int $orderId): ?Order
+    {
+        return $this->orderRepository->findOrderForUpdate($orderId);
+    }
+
     public function createOrder(User $user, array $data)
     {
         return $this->orderRepository->createOrder($user, $data);
@@ -57,7 +62,10 @@ class OrderService implements OrderServiceInterface
     public function updateOrderStatus(Order $order, string $status): ?Order
     {
         return DB::transaction(function() use($order, $status){
+            $order = $this->orderRepository->findOrderForUpdate($order->id);
+
             $allowedTransitions = [
+                'awaiting_payment' => [],
                 'pending' => ['confirmed'],
                 'confirmed' => ['preparing'],
                 'preparing' => ['ready'],
@@ -79,6 +87,10 @@ class OrderService implements OrderServiceInterface
 /*                 if(!$this->inventoryService->checkAvailability($orderItems)){
                     throw new Exception("Insufficient ingredient stock");
                 } */
+
+                if($order->paid_at === null){
+                    throw new Exception("Order has not been paid");
+                }
 
                 $this->inventoryService->deductStock($orderItems);
             }
@@ -135,5 +147,14 @@ class OrderService implements OrderServiceInterface
     public function viewOrderExtrasByOrder(Order $order): Collection
     {
         return $this->orderRepository->viewOrderExtrasByOrder($order);
+    }
+
+    public function markAsPaid(Order $order): ?Order
+    {
+        if($order->status !== 'awaiting_payment' || $order->paid_at !== null){
+            throw new Exception("Order cannot be marked as paid");
+        }
+
+        return $this->orderRepository->markAsPaid($order);
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Resources\UserResource;
 use App\Http\Resources\OrderItemsResource;
 use App\Http\Resources\ReservationResource;
 use App\Http\Resources\OrderExtraResource;
+use App\Http\Resources\PaymentResource;
 
 class OrderResource extends JsonResource
 {
@@ -30,6 +31,9 @@ class OrderResource extends JsonResource
             'reservation'  => new ReservationResource($this->whenLoaded('reservation')),
             'total_amount' => $this->total_amount,
             'order_extras' => OrderExtraResource::collection($this->whenLoaded('orderExtras')),
+            'payments' => PaymentResource::collection($this->whenLoaded('payments')),
+            'paid_at' => $this->paid_at,
+            'payment_expires_at' => $this->payment_expires_at,
         ];
     }
 }

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->datetime('payment_expires_at')->nullable();
             $table->enum('status', ['pending', 'confirmed', 'expired'])->default('pending');
             $table->decimal('price', 12, 3)->default(0);
+            $table->timestamp('paid_at')->nullable();
             $table->timestamps();
         });
     }

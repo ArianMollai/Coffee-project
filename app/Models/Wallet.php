@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\WalletTransaction;
+use App\Models\Payment;
 
 class Wallet extends Model
 {
@@ -20,5 +21,9 @@ class Wallet extends Model
 
     public function walletTransactions(){
         return $this->hasMany(WalletTransaction::class, 'wallet_id');
+    }
+
+    public function payments(){
+        return $this->morphMany(Payment::class, 'payable');
     }
 }

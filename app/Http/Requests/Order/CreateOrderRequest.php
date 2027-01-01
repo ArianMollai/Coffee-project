@@ -68,7 +68,13 @@ class CreateOrderRequest extends FormRequest
 
             'created_at' => ['missing'],
 
-            'updated_at' => ['missing']
+            'updated_at' => ['missing'],
+
+            'payment_method' => ['required', 'string', 'in:wallet'],
+            
+            'paid_at' => ['missing'],
+
+            'payment_expires_at' => ['missing']
         ];
     }
 }

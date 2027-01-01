@@ -20,13 +20,15 @@ return new class extends Migration
             $table->string('delivery_address')->nullable();
             $table->string('postal_code')->nullable();
             $table->string('phone_number');
-            $table->enum('status', ['pending', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled'])->default('pending');
-            $table->decimal('total_amount', 15, 2);
+            $table->enum('status', ['awaiting_payment', 'pending', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled', 'expired'])->default('awaiting_payment');
+            $table->decimal('total_amount', 15, 3);
             $table->foreignId('cancelled_by')->nullable()->constrained('users');
             $table->string('cancel_reason')->nullable();
-            $table->decimal('refund_percentage', 5, 2)->nullable();
-            $table->decimal('refund_amount', 15, 2)->nullable();
+            $table->decimal('refund_percentage', 5, 3)->nullable();
+            $table->decimal('refund_amount', 15, 3)->nullable();
             $table->timestamp('cancelled_at')->nullable();
+            $table->timestamp('paid_at')->nullable();
+            $table->timestamp('payment_expires_at')->nullable();
             $table->timestamps();
         });
     }

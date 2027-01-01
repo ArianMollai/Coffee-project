@@ -114,6 +114,12 @@ use App\Repositories\WalletTransaction\Contract\WalletTransactionRepositoryInter
 use App\Repositories\WalletTransaction\WalletTransactionRepository;
 use App\Services\WalletTransaction\Contract\WalletTransactionServiceInterface;
 use App\Services\WalletTransaction\WalletTransactionService;
+use App\Repositories\Payment\Contract\PaymentRepositoryInterface;
+use App\Repositories\Payment\PaymentRepository;
+use App\Services\Payment\Contract\PaymentServiceInterface;
+use App\Services\Payment\PaymentService;
+use App\Models\Payment;
+use App\Policies\PaymentPolicy;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -170,6 +176,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(WalletServiceInterface::class, WalletService::class);
         $this->app->bind(WalletTransactionRepositoryInterface::class, WalletTransactionRepository::class);
         $this->app->bind(WalletTransactionServiceInterface::class, WalletTransactionService::class);
+        $this->app->bind(PaymentRepositoryInterface::class, PaymentRepository::class);
+        $this->app->bind(PaymentServiceInterface::class, PaymentService::class);
     }
 
     /**
@@ -182,9 +190,13 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Order::class, OrderPolicy::class);
         Gate::policy(CartExtra::class, CartExtraPolicy::class);
         Gate::policy(Wallet::class, WalletPolicy::class);
+        Gate::policy(Payment::class, PaymentPolicy::class);
 
         Relation::enforceMorphMap([
-            'product' => \App\Models\Product::class
+            'product' => \App\Models\Product::class,
+            'order' => \App\Models\Order::class,
+            'reservation' => \App\Models\Reservation::class,
+            'wallet' => \App\Models\Wallet::class
         ]);
 
         RateLimiter::for('api', function (Request $request){
