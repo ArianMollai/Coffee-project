@@ -45,6 +45,11 @@ class ReservationService implements ReservationServiceInterface
         return $this->reserveRepository->ViewReservationByTable($table) ?? throw new ModelNotFoundException("No reservation found");
     }
 
+    public function findReservationForUpdate(int $reserveId): Reservation
+    {
+        return $this->reserveRepository->findReservationForUpdate($reserveId);
+    }
+
     public function createReservation(array $data): ?Reservation
     {
         $startsAt=Carbon::parse($data['starts_at']);
@@ -63,7 +68,7 @@ class ReservationService implements ReservationServiceInterface
                 'starts_at' => $startsAt,
                 'ends_at' => $endsAt,
                 'payment_expires_at' => now()->addMInutes(30),
-                'status' => $data['status'] ?? 'pending',
+                'status' => 'pending',
                 'price' => $tablePrice->final_price,
             ])->load(['User', 'Table']);
         });
@@ -108,7 +113,7 @@ class ReservationService implements ReservationServiceInterface
         return $this->reserveRepository->UpdateReservation($reservation, ['status' => 'confirmed', 'payment_expires_at' => null]);
     }
 
-    public function getActiveReservation(User $user, Table $table): Reservation
+    public function getActiveReservation(User $user, Table $table): ?Reservation
     {
         return $this->reserveRepository->findActiveReservation($user, $table);
     }
@@ -116,5 +121,14 @@ class ReservationService implements ReservationServiceInterface
     public function getOrderableReservation(User $user, int $reservationId): ?Reservation
     {
         return $this->reserveRepository->findOrderableReservation($user, $reservationId) ?? throw new Exception("No valid reservation found");
+    }
+
+    public function markAsPaid(Reservation $reservation): Reservation
+    {
+        if($reservation->status !== 'pending' || $reservation->paid_at !== null){
+            throw new Exception("Reservation cannot be marked as paid");
+        }
+
+        return $this->reserveRepository->markAsPaid($reservation);
     }
 }

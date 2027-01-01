@@ -7,12 +7,18 @@ use App\Models\User;
 use App\Models\Order_item;
 use App\Models\Reservation;
 use App\Models\OrderExtra;
+use App\Models\Payment;
 
 
 class Order extends Model
 {
     protected $guarded = ['id'];
     protected $table = "orders";
+    protected $casts = [
+        'total_amount' => 'decimal:3',
+        'paid_at' => 'datetime',
+        'payment_expires_at' => 'datetime'
+    ];
 
     public function user(){
         return $this->belongsTo(User::class, 'user_id');
@@ -29,5 +35,9 @@ class Order extends Model
     public function orderExtras()
     {
         return $this->hasMany(OrderExtra::class);
+    }
+
+    public function payments(){
+        return $this->morphMany(Payment::class, 'payable');
     }
 }

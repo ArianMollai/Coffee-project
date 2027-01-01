@@ -15,13 +15,15 @@ use App\Http\Controllers\Api\CartExtra\front\CartExtraController;
 use App\Models\CartExtra;
 use App\Http\Controllers\Api\Wallet\Front\WalletController;
 use App\Http\Controllers\Api\WalletTransaction\Front\WalletTransactionController;
+use App\Http\Controllers\Api\Payment\Front\PaymentController;
+use App\Models\Payment;
 
 Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::get('/V1/front/reservations/{reservation}', [ReservationController::class, 'ViewReservation'])->middleware('can:viewReservations,reservation,' .Reservation::class);
     Route::post('/V1/front/reservations/create', [ReservationController::class, 'CreateReservation'])->middleware('can:createReservation,' .Reservation::class);
     Route::put('/V1/front/reservations/update/{reservation}', [ReservationController::class, 'UpdateReservation'])->middleware('can:updateReservation,reservation,' .Reservation::class);
     Route::delete('/V1/front/reservations/delete/{reservation}', [ReservationController::class, 'DeleteReservation'])->middleware('can:deleteReservation,reservation,' .Reservation::class);
-    Route::patch('/V1/front/reservations/complete/{reservation}', [ReservationController::class, 'completeReservation'])->middleware('can:completeReservation,reservation,' .Reservation::class);
+    //Route::patch('/V1/front/reservations/complete/{reservation}', [ReservationController::class, 'completeReservation'])->middleware('can:completeReservation,reservation,' .Reservation::class);
 
     Route::get('/V1/front/cart_items', [CartItemController::class, 'viewCartItemsByUser'])->middleware('can:viewAny,' .Cart_item::class);
     Route::post('/V1/front/cart_items/create', [CartItemController::class, 'createCartItems'])->middleware('can:create,' .Cart_item::class);
@@ -45,8 +47,9 @@ Route::middleware(['jwt', 'throttle:api'])->group(function (){
     Route::get('/V1/front/wallets', [WalletController::class, 'viewWalletByUser']);
 
     Route::get('/V1/front/wallet_transactions', [WalletTransactionController::class, 'viewMyTransactions']);
-/*     Route::post('/V1/front/wallet_transactions/deposit', [WalletTransactionController::class, 'deposit']);
-    Route::post('/V1/front/wallet_transactions/withdraw', [WalletTransactionController::class, 'withdraw']); */
+
+    Route::get('/V1/front/payments', [PaymentController::class, 'viewPayments']);
+    Route::post('/V1/front/payments/reservations/{reservation}', [PaymentController::class, 'payReservationByWallet'])->middleware('can:payReservationByWallet,' . Payment::class . ',reservation');
 });
 
 Route::get('/V1/front/menu/{uuid}', [MenuController::class, 'viewMenu'])->middleware('throttle:api');

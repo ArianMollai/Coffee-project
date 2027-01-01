@@ -31,7 +31,7 @@ class CartItemController extends Controller
     public function createCartItem(AdminCreateCartItemRequest $request){
         $validatedRequest=$request->validated();
 
-        $user = $this->userService->get($data['user_id']);
+        $user = $this->userService->get($validatedRequest['user_id']);
 
         return new CartItemResource($this->cartItemService->createCartItemWithExtras($user, $validatedRequest));
     }

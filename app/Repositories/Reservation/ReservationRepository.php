@@ -7,6 +7,7 @@ use App\Models\Reservation;
 use App\Repositories\Reservation\contract\ReservationRepositoryInterface;
 use App\Models\User;
 use App\Models\Table;
+use Exception;
 
 class ReservationRepository implements ReservationRepositoryInterface
 {
@@ -23,7 +24,7 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function ViewReservationById(int $reserveId): ?Reservation
     {
-        return Reservation::with('User')->with('Table')->where('id', $reserveId)->findOrFail();
+        return Reservation::with(['User', 'Table'])->findOrFail($reserveId);
     }
 
     public function ViewReservationByUser(User $user): Collection
@@ -34,6 +35,11 @@ class ReservationRepository implements ReservationRepositoryInterface
     public function ViewReservationByTable(Table $table): Collection
     {
         return $table->Reservations()->with('User')->with('Table')->get();
+    }
+
+    public function findReservationForUpdate(int $reserveId): Reservation
+    {
+        return Reservation::lockForUpdate()->findOrFail($reserveId);
     }
 
     public function CreateReservation(array $data): Reservation
@@ -71,6 +77,19 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function findOrderableReservation(User $user, int $reservation_id): ?Reservation
     {
-        return Reservation::where('id', $reservation_id)->where('user_id', $user->id)->where('status', 'confirmed')->where('ends_at', '>', now())->first();
+        return Reservation::where('id', $reservation_id)->where('user_id', $user->id)->where('status', 'confirmed')->whereNotNull('paid_at')->where('ends_at', '>', now())->first();
+    }
+
+    public function markAsPaid(Reservation $reservation): Reservation
+    {
+        if(!$reservation->update([
+            'status' => 'confirmed',
+            'paid_at' => now(),
+            'payment_expires_at' => null
+        ])){
+            throw new Exception("Failed to confirm reservation");
+        }
+
+        return $reservation;
     }
 }

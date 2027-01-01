@@ -15,6 +15,7 @@ use App\Models\Cart;
 use App\Models\Reservation;
 use App\Models\Order;
 use App\Models\Wallet;
+use App\Models\Payment;
 
 #[Guarded(['id'])]
 #[Hidden(['password', 'remember_token'])]
@@ -68,5 +69,9 @@ class User extends Authenticatable implements JWTSubject
 
     public function wallet(){
         return $this->hasOne(Wallet::class, 'user_id');
+    }
+
+    public function payments(){
+        return $this->hasMany(Payment::class, 'user_id');
     }
 }
